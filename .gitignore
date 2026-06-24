@@ -1,0 +1,7 @@
+.env
+frontend/.env
+backend/.env
+EBill_Sample_Database.xlsx
+frontend/node_modules/
+backend/node_modules/
+.next/

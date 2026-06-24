@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  email        String      @unique
+  password     String
+  name         String
+  role         String      @default("admin")
+  lastActiveAt DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  exportLogs   ExportLog[]
+
+  @@map("users")
+}
+
+model BillDeliveryData {
+  id                     Int       @id @default(autoincrement())
+  bp_no                  String?   
+  cust_name              String?   
+  contract_acc           String
+  cust_id                String
+  mobileno               String?
+  email_id               String?
+  bill_mon               String    
+  bill_date              DateTime
+  cycle                  Int
+  ebill_delivery_status  String?   
+  ebill_email_del_status String?
+  ebill_sms_del_status   String?
+  ebill_err_msg          String?
+  ebill_email_err_msg    String?
+  ebill_sms_err_msg      String?
+  sending_dt             DateTime?
+  delivery_dt            DateTime?
+  view_dt                DateTime?
+  division               String?   
+  createdAt              DateTime  @default(now())
+
+  anomalyFlags AnomalyFlag[]
+
+  @@index([cust_id])
+  @@index([contract_acc])
+  @@index([bill_mon])
+  @@index([cycle])
+  @@map("bill_delivery_data")
+}
+
+model AnomalyFlag {
+  id             Int              @id @default(autoincrement())
+  billDeliveryId Int
+  billDelivery   BillDeliveryData @relation(fields: [billDeliveryId], references: [id])
+  cust_id        String
+  contract_acc   String
+  anomalyType    AnomalyType
+  anomalyDetail  String?
+  severity       Severity         @default(MEDIUM)
+  isResolved     Boolean          @default(false)
+  detectedAt     DateTime         @default(now())
+  bill_mon       String
+  cycle          Int
+
+  @@index([cust_id])
+  @@index([anomalyType])
+  @@index([bill_mon])
+  @@map("anomaly_flags")
+}
+
+model ExportLog {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  exportType  String
+  filters     Json?
+  recordCount Int
+  exportedAt  DateTime @default(now())
+  ipAddress   String?
+  userAgent   String?
+
+  @@map("export_logs")
+}
+
+enum AnomalyType {
+  PREFIX_ANOMALY
+  MULTI_VALUE_ANOMALY
+  LENGTH_TYPE_VIOLATION
+  TOTAL_CONTACT_ABSENCE
+  DESTRUCTIVE_UPDATE
+  GHOSTED_NUMBER
+  REACTIVATED_NUMBER
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
