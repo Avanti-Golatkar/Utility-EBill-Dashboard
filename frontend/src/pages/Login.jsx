@@ -37,11 +37,7 @@ export default function Login() {
 
       <div className="relative w-full max-w-sm animate-slide-up">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent/20 border border-accent/30 mb-4">
-            <svg viewBox="0 0 24 24" fill="#3b82f6" className="w-6 h-6"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
           <h1 className="text-2xl font-bold text-white tracking-tight">E-Bill Analytics</h1>
-          <p className="text-sm text-slate-500 mt-1">Master Data Management Dashboard</p>
         </div>
 
         {isTimeout && (
@@ -102,8 +98,6 @@ export default function Login() {
             </button>
           </form>
         </div>
-
-        <p className="text-center text-xs text-slate-600 mt-6">Secure · Read-Only · PII Protected</p>
       </div>
     </div>
   );

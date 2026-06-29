@@ -56,13 +56,8 @@ export default function DashboardLayout() {
       `}>
       
         <div className="flex items-center gap-2.5 px-5 py-5 border-b border-surface-border">
-          <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center flex-shrink-0">
-            <svg viewBox="0 0 24 24" fill="white" className="w-4 h-4"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <div>
             <p className="text-sm font-semibold text-white tracking-tight">EcoPost</p>
             <p className="text-[10px] text-slate-500 font-mono">E-Bill Analytics</p>
-          </div>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-0.5">
